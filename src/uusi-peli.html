@@ -14,9 +14,11 @@
     <div class="new-game-menu">
         <form action="/uusi-peli" method="POST">
         <input type="text" name="screen_name" placeholder="Anna pelaajan nimi" class="player-name-input" />
-        <button type="submit" class="start-game-button">Aloita peli</button>
+        <button type="button" class="start-game-button">Aloita peli</button>
         </form>
         <a href="{{ url_for('etusivu') }}" class="menu-item">Palaa päävalikkoon</a>
+
+        <script src="{{ url_for('static', filename='js/uusi-peli.js') }}"></script>
     </div>
     
 </body>

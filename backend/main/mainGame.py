@@ -1,6 +1,6 @@
 import sys
 import os
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 from functions.newGame import new_game
 
 src_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'src'))
@@ -22,7 +22,9 @@ def ohjeet():
 
 @app.route("/uusi-peli", methods=["GET", "POST"])
 def uusi_peli():
-    new_game()
+
+    if request.method == "POST":
+        return new_game()
 
     return render_template("uusi-peli.html")
 
