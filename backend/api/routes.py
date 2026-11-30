@@ -18,11 +18,15 @@ def create_player():
         return jsonify({'error': 'A JSON object is required'}), 400
 
     screen_name = data.get('screen_name')
-    
+
     if not screen_name:
         return jsonify({'error': 'Screen name is required'}), 400
 
     player = Player(screen_name=screen_name, id=None, pisteet=0, location="EFHK")
+
+    if player.checkPlayerExists():
+        return jsonify({'error': 'Player with this screen name already exists'}), 400
+
     player.createPlayer()
     player_data = player.getPlayerData()
 
