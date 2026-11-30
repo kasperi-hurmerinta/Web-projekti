@@ -1,4 +1,4 @@
-async function uusiPeli(event) {
+document.getElementById("new-game-form").addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const screen_name = document.getElementById("screen_name").value;
@@ -22,4 +22,4 @@ async function uusiPeli(event) {
         console.error("Failed to create player:", error);
         alert(error.message);
     }
-}
+});

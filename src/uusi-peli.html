@@ -8,14 +8,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Jersey+15&display=swap" rel="stylesheet">
-    <script src="js/uusi-peli.js"></script>
+    <script src="js/uusi-peli.js" defer></script>
 </head>
 <body>
 
     <div class="new-game-menu">
         <form id="new-game-form" action="/uusi-peli" method="POST">
-        <input type="text" id="screen_name" placeholder="Anna pelaajan nimi" class="player-name-input" />
-        <button type="button" onclick="uusiPeli(event)"  class="start-game-button">Aloita peli</button>
+            <input type="text" id="screen_name" placeholder="Anna pelaajan nimi" class="player-name-input" />
+            <button type="submit" class="start-game-button">Aloita peli</button>
         </form>
         <a href="index.html" class="menu-item">Palaa päävalikkoon</a>
     </div>
