@@ -21,7 +21,6 @@ def create_player():
 
     if not screen_name:
         return jsonify({'error': 'Screen name is required'}), 400
-
     player = Player(screen_name=screen_name, id=None, pisteet=0, location="EFHK")
 
     if player.checkPlayerExists():
