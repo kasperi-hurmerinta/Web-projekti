@@ -4,6 +4,6 @@ def database_connect():
     return mysql.connector.connect(
         host="localhost",
         user="root",
-        password="Metropolia!",
+        password="metropoliarb",
         database="flight_game"
     )
