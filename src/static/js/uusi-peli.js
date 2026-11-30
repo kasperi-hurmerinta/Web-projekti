@@ -1,16 +1,29 @@
-const valitse = document.querySelector(".start-game-button")
-valitse.addEventListener("click", uusiPeli)
+function miksi_submittaat(event) {
+    event.preventDefault();
+}
 
-async function uusiPeli() {
-    const response = await fetch("/uusi-peli")
+document.getElementById("new-game-form").addEventListener("submit", miksi_submittaat);
+
+async function uusiPeli(event) {
+
+    const screen_name = document.getElementById("screen_name").value;
+
+    const formData = new FormData();
+    formData.append("screen_name", screen_name);
+
+    const response = await fetch("/uusi-peli", {
+        method: "POST",
+        body: formData,
+    });
+
     const data = await response.json();
 
-    console.log(data)
+    console.log(data);
 
     if (data.success === true) {
-        return "Testi"
+        alert(data.message);
     }
     if (data.success === false) {
-        alert(data.message)
+        alert(data.message);
     }
 }
