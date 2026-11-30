@@ -2,4 +2,4 @@
 
 Käytetyt paketit:
 
-Flask ja mysql-connector-python
+flask / flask_cors / mysql-connector-python
