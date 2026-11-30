@@ -129,6 +129,23 @@ class Player:
         finally:
             connect.close()
 
+    def getPlayer(self):
+        connect = database_connect()
+        try:
+            cursor = connect.cursor()
+            try:
+                check_sql = "SELECT * FROM game WHERE screen_name = %s"
+                cursor.execute(check_sql, (self.screen_name,))
+                result = cursor.fetchone()
+                if result:
+                    return True
+                else:
+                    return False
+            finally:
+                cursor.close()
+        finally:
+            connect.close()
+
     @staticmethod
     def getAllPlayers():
         connect = database_connect()
