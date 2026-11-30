@@ -1,0 +1,22 @@
+<style>
+    body {
+        margin: 0;
+        background-color: black;
+        color: white;
+        font-family: Arial, sans-serif;
+    }
+
+    #intro-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+    }
+
+    #intro-text {
+        font-size: 2rem;
+        max-width: 800px;
+        padding: 20px;
+    }
+</style>
