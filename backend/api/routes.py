@@ -1,5 +1,3 @@
-from main.player import Player
-
 if __package__ in (None, ''):
     import sys
     from pathlib import Path
@@ -20,13 +18,13 @@ def create_player():
         return jsonify({'error': 'A JSON object is required'}), 400
 
     screen_name = data.get('screen_name')
-    
+
     if not screen_name:
         return jsonify({'error': 'Screen name is required'}), 400
     player = Player(screen_name=screen_name, id=None, pisteet=0, location="EFHK")
 
-    if not player.getPlayer():
-        return jsonify({'error': 'Name is already in use!'})
+    if player.checkPlayerExists():
+        return jsonify({'error': 'Player with this screen name already exists'}), 400
 
     player.createPlayer()
     player_data = player.getPlayerData()

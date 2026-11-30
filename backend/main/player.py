@@ -129,18 +129,15 @@ class Player:
         finally:
             connect.close()
 
-    def getPlayer(self):
+    def checkPlayerExists(self):
         connect = database_connect()
         try:
             cursor = connect.cursor()
             try:
-                check_sql = "SELECT * FROM game WHERE screen_name = %s"
-                cursor.execute(check_sql, (self.screen_name,))
+                select_sql = "SELECT COUNT(*) FROM game WHERE screen_name = %s"
+                cursor.execute(select_sql, (self.screen_name,))
                 result = cursor.fetchone()
-                if result:
-                    return True
-                else:
-                    return False
+                return result is not None and result[0] > 0
             finally:
                 cursor.close()
         finally:
