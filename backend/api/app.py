@@ -23,11 +23,10 @@ def create_player():
     screen_name = data.get('screen_name')
 
     route = random.choice(list(flightroutes.keys()))
-    correct_route = Player.current_player.setRoute(route)
 
     if not screen_name:
         return jsonify({'error': 'Screen name is required'}), 400
-    player = Player(screen_name=screen_name, id=None, pisteet=0, location="EFHK", route=correct_route)
+    player = Player(screen_name=screen_name, id=None, pisteet=0, location="EFHK", route=route)
 
     if player.checkPlayerExists():
         return jsonify({'error': 'Player with this screen name already exists'}), 400
