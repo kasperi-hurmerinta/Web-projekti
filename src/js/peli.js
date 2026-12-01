@@ -22,7 +22,6 @@ function StartIntro() {
     }
 
     showIntro();
-    return false
 }
 
-
+window.addEventListener("load", StartIntro);
