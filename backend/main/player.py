@@ -3,20 +3,20 @@ from backend.database.database_connection import database_connect
 class Player:
     current_player = None
 
-    def __init__(self, screen_name, id=None, pisteet=0, location="EFHK"):
+    def __init__(self, screen_name, id=None, pisteet=0, location="EFHK", route=0):
         self.screen_name = screen_name
         self.id = id
         self.score = pisteet
         self.location = location
-        self.route = None
+        self.route = route
 
     def createPlayer(self):
         connect = database_connect()
         try:
             cursor = connect.cursor()
             try:
-                insert_sql = "INSERT INTO game (screen_name, pisteet, location) VALUES (%s, %s, %s)"
-                cursor.execute(insert_sql, (self.screen_name, self.score, self.location))
+                insert_sql = "INSERT INTO game (screen_name, pisteet, location, route) VALUES (%s, %s, %s, %s)"
+                cursor.execute(insert_sql, (self.screen_name, self.score, self.location, self.route))
                 connect.commit()
                 self.id = cursor.lastrowid
             finally:
