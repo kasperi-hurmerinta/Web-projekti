@@ -1,4 +1,3 @@
-import random
 from flightRoutes import flightroutes
 
 if __package__ in (None, ''):
@@ -15,6 +14,9 @@ from backend.database.database_connection import database_connect
 app = Flask(__name__)
 CORS(app)
 
+FIRST_ROUTE = min(flightroutes)
+LAST_ROUTE = max(flightroutes)
+
 @app.route('/api/player', methods=['POST'])
 def create_player():
     data = request.get_json(silent=True)
@@ -23,8 +25,7 @@ def create_player():
 
     screen_name = data.get('screen_name')
 
-    # every player gets one random route (1-4) for the whole game
-    route = random.choice(list(flightroutes.keys()))
+    route = FIRST_ROUTE
 
     if not screen_name:
         return jsonify({'error': 'Screen name is required'}), 400
@@ -124,27 +125,36 @@ def fly_to_next_airport(player_id):
     if not player_data:
         return jsonify({'error': 'Player not found'}), 404
 
-    route = flightroutes.get(player_data['route'])
+    route_number = player_data['route']
+    route = flightroutes.get(route_number)
     if not route:
         return jsonify({'error': 'Player has no route'}), 400
 
     location = player_data['location']
     current_index = route.index(location) if location in route else 0
 
-    if current_index >= len(route) - 1:
+    if current_index < len(route) - 1:
+        next_location = route[current_index + 1]
+    elif route_number < LAST_ROUTE:
+        route_number += 1
+        next_location = flightroutes[route_number][1]
+    else:
         return jsonify({'error': 'Route already finished', 'finished': True}), 400
 
-    next_location = route[current_index + 1]
+    next_route = flightroutes[route_number]
 
     data = request.get_json(silent=True) or {}
     pisteet = data.get('pisteet', player_data['pisteet'])
-    player.updatePlayer(player_data['screen_name'], pisteet, next_location, player_data['route'])
+    player.updatePlayer(player_data['screen_name'], pisteet, next_location, route_number)
 
     return jsonify({
         'player': player.getPlayerData(),
         'from': get_airport_data(location),
         'to': get_airport_data(next_location),
-        'is_last': next_location == route[-1],
+        'route': route_number,
+        'route_count': LAST_ROUTE,
+        'new_route': route_number != player_data['route'],
+        'is_last': route_number == LAST_ROUTE and next_location == next_route[-1],
     }), 200
 
 @app.route('/api/player/<int:player_id>/addPoints', methods=['POST'])
