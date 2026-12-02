@@ -1,7 +1,3 @@
-// Quiz questions grouped by theme.
-// This is a .js file (not .json) so it also loads when peli.html is opened
-// straight from the disk (file://), where fetch() of local files is blocked.
-// Each question: q = question, correct = right answer, wrong = 3 wrong answers.
 const QUESTION_BANK = {
     "themes": [
         {
