@@ -36,13 +36,12 @@ let questionBank = [];
 let lastThemeName = null;
 const usedQuestions = new Set();
 
-async function loadQuestions() {
-    try {
-        const response = await fetch("data/questions.json");
-        questionBank = (await response.json()).themes;
-    } catch (error) {
-        console.error("Could not load questions:", error);
+function loadQuestions() {
+    if (typeof QUESTION_BANK === "undefined") {
+        console.error("Could not load questions: data/questions.js is missing");
+        return;
     }
+    questionBank = QUESTION_BANK.themes;
 }
 
 function shuffle(list) {
@@ -94,6 +93,7 @@ async function addPoints(amount) {
     points += amount;
     document.getElementById("piste").textContent = points;
 
+    if (!playerId) return;
     try {
         await fetch(`${API_URL}/player/${playerId}/addPoints`, {
             method: 'POST',
@@ -185,7 +185,9 @@ function setupAirportButtons() {
 
 const FLIGHT_TIME = 3000;
 
-const playerId = localStorage.getItem("playerId");
+const playerId = new URLSearchParams(window.location.search).get("player")
+    || localStorage.getItem("playerId");
+if (playerId) localStorage.setItem("playerId", playerId);
 
 function airportLabel(airport) {
     return `${airport.municipality}, ${airport.country}`;
