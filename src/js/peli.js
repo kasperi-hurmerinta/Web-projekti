@@ -42,7 +42,6 @@ function mission_logic() {
 
 window.addEventListener("load", StartIntro);
 
-
 mission_logic();
 
 
