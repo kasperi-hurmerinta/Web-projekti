@@ -27,4 +27,25 @@ function StartIntro() {
     showIntro();
 }
 
+function mission_logic() {
+
+    const valitse_henkilot = document.querySelectorAll(".person");
+
+    for (let i = 0; i < valitse_henkilot.length; i++) {
+        valitse_henkilot[i].addEventListener("click", start_mission);
+    }
+
+    function start_mission() {
+        console.log("Testi");
+    }
+}
+
 window.addEventListener("load", StartIntro);
+
+
+mission_logic();
+
+
+
+
+
