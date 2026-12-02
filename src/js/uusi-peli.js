@@ -16,7 +16,8 @@ document.getElementById("new-game-form").addEventListener("submit", async functi
         if (!response.ok) {
             throw new Error(data.error || "Failed to create player");
         } else {
-            window.location.assign("peli.html")
+            localStorage.setItem("playerId", data.id);
+            window.location.assign("peli.html?player=" + encodeURIComponent(data.id));
         }
 
 

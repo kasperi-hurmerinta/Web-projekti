@@ -263,6 +263,7 @@ body {
 
 .vehicle {
     position: absolute;
+    z-index: 1;
     left: 0;
 }
 
@@ -352,7 +353,7 @@ body {
 }
 
 .airport .plane-ground {
-    z-index: 1; 
+    z-index: 3; 
     top: calc(60% + 26 * var(--p) - 36 * var(--p));
     left: 70%;
     width: calc(96 * var(--p));
@@ -362,7 +363,7 @@ body {
 }
 
 .airport .person {
-    z-index: 1;
+    z-index: 0;
     width: calc(12 * var(--p));
     height: calc(19.5 * var(--p));
     background-color: transparent;
@@ -417,3 +418,332 @@ body {
         animation-iteration-count: 1 !important;
     }
 }
+
+.piste-laatikko {
+    visibility: hidden;
+}
+
+.game-intro.is-running .piste-laatikko {
+    animation: show-airport 1ms var(--airport-delay) forwards;
+}
+
+.quiz {
+    position: fixed;
+    z-index: 4;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2vh;
+    background: white;
+    font-family: 'Jersey 15', sans-serif;
+}
+
+.quiz[hidden] {
+    display: none;
+}
+
+.quiz h1 {
+    margin: 0;
+}
+
+.quiz .quiz-progress {
+    margin: 0;
+    color: #AFAFAF;
+    font-size: 3vw;
+    text-align: center;
+}
+
+.quiz .text-container {
+    margin: 1vh 0 0;
+    font-size: 3vw;
+    text-align: center;
+}
+
+.quiz .answer_options button.is-right {
+    background-color: #33aa55;
+    color: white;
+}
+
+.quiz .answer_options button.is-wrong {
+    background-color: #dd3333;
+    color: white;
+}
+
+.quiz .answer_options button:disabled {
+    cursor: default;
+}
+
+.airport .clickable.is-done {
+    cursor: default;
+    filter: grayscale(1);
+    opacity: 0.7;
+}
+
+.screen-transition {
+    position: fixed;
+    z-index: 6;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.screen-transition::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150vmax;
+    height: 150vmax;
+    border-radius: 50%;
+    box-shadow: 0 0 0 150vmax black;
+    content: "";
+    transform: translate(-50%, -50%);
+}
+
+.screen-transition.is-playing::before {
+    animation: pinhole var(--pinhole-time) both;
+}
+
+.piste-laatikko {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+
+    width: 100px;
+    height: 40px;
+
+    background-color: #AFAFAF;
+    color: #ffffff;
+
+    border: 3px solid #21A5E4;
+
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: Arial, sans-serif;
+    font-size: 40px;
+    font-weight: bold;
+
+    z-index: 9999;
+}
+
+.question-title {
+    font-size: 6vw;
+    text-align: center;
+    color: #AFAFAF;
+}
+
+.question-menu {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    text-align: center;
+    gap: 15px;
+}
+
+.question-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 60%;
+  margin-inline: auto;
+}
+
+.answer_options {
+    display: grid;
+    grid-template-columns: repeat(2, clamp(100px, 30vw, 420px));
+    justify-content: center;
+    gap: 12px;
+    margin: 0 auto;
+}
+/* =========================================================================
+   AIRPORT SIGN + FLIGHT
+   ========================================================================= */
+
+.airport-sign {
+    position: absolute;
+    bottom: calc(54% + 2 * var(--p));
+    left: 8%;
+    width: 45%;
+    padding: calc(1 * var(--p)) 0;
+    background: #3366cc;
+    color: white;
+    font-family: 'Jersey 15', sans-serif;
+    font-size: calc(7 * var(--p));
+    text-align: center;
+    box-shadow: calc(1 * var(--p)) calc(1 * var(--p)) 0 #223366;
+}
+
+/* flight scene: plane stays in the middle, clouds rush past = flying */
+.flight {
+    position: fixed;
+    z-index: 4;
+    inset: 0;
+    overflow: hidden;
+    background: linear-gradient(#3d8fe0, #9fd6ff);
+}
+
+.flight[hidden] {
+    display: none;
+}
+
+.flight-plane {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    width: calc(72 * var(--p));
+    height: calc(36 * var(--p));
+    margin-left: calc(-36 * var(--p));
+    background: url("../images/plane.png") no-repeat 0 0 / 100% 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    animation: flight-bob 1.6s steps(4) infinite alternate;
+}
+
+.flight-cloud {
+    position: absolute;
+    left: 0;
+    width: calc(48 * var(--p));
+    height: calc(18 * var(--p));
+    background: url("../images/cloud-pixel.png") no-repeat 0 0 / 100% 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    animation: flight-cloud 1.4s linear infinite;
+}
+
+.flight-cloud-1 { top: 8%; animation-delay: -0.2s; }
+.flight-cloud-2 { top: 28%; animation-duration: 2.2s; animation-delay: -1.5s; opacity: 0.7; transform: scale(0.6); }
+.flight-cloud-3 { top: 62%; animation-duration: 1.1s; animation-delay: -0.7s; }
+.flight-cloud-4 { top: 78%; animation-duration: 1.7s; animation-delay: -1.2s; opacity: 0.8; }
+.flight-cloud-5 { top: 50%; animation-duration: 2.6s; animation-delay: -2s; opacity: 0.6; }
+
+.flight-text {
+    position: absolute;
+    right: 0;
+    bottom: 10%;
+    left: 0;
+    margin: 0 auto;
+    width: fit-content;
+    padding: 12px 24px;
+    background: white;
+    border: 4px solid black;
+    box-shadow: 6px 6px 0 black;
+    font-family: 'Jersey 15', sans-serif;
+    font-size: 2.5rem;
+}
+
+@keyframes flight-bob {
+    from { translate: 0 0; }
+    to { translate: 0 calc(-4 * var(--p)); }
+}
+
+@keyframes flight-cloud {
+    from { translate: 110vw 0; }
+    to { translate: -60vw 0; }
+}
+
+.ending {
+    --ap: min(38vh / 36, 90vw / 64);
+    position: fixed;
+    z-index: 4;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2vh;
+    background-color: #343746;
+    font-family: 'Jersey 15', sans-serif;
+}
+
+.ending[hidden] {
+    display: none;
+}
+
+.ending h1 {
+    margin: 0;
+    font-size: 5vw;
+    color: #AFAFAF;
+}
+
+.ending-art {
+    position: relative;
+    width: calc(64 * var(--ap));
+    height: calc(36 * var(--ap));
+    background: center / 100% 100% no-repeat;
+    image-rendering: pixelated;
+    border: calc(1 * var(--ap)) solid #AFAFAF;
+    overflow: hidden;
+}
+
+.ending-win .ending-art  { background-image: url("../images/ending-win.png"); }
+.ending-lose .ending-art { background-image: url("../images/ending-lose.png"); }
+
+.ending .text-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1vh;
+    width: min(90%, 900px);
+    margin: 0;
+    font-size: max(1.6vw, 16px);
+}
+
+/* story lines appear one after another */
+.ending .text-container span {
+    opacity: 0;
+    animation: ending-line 0.8s forwards;
+}
+.ending .text-container span:nth-child(1) { animation-delay: 0.6s; }
+.ending .text-container span:nth-child(2) { animation-delay: 2.1s; }
+.ending .text-container span:nth-child(3) { animation-delay: 3.6s; }
+.ending .text-container span:nth-child(4) { animation-delay: 5.1s; }
+
+@keyframes ending-line {
+    from { opacity: 0; transform: translateY(1vh); }
+    to   { opacity: 1; transform: none; }
+}
+
+.ending-score {
+    margin: 0;
+    color: #AFAFAF;
+    font-size: max(2vw, 18px);
+}
+
+.ending .menu-item {
+    font-size: max(2vw, 18px);
+}
+
+.ending-zzz {
+    position: absolute;
+    top: 30%;
+    left: 22%;
+    color: white;
+    font-size: calc(5 * var(--ap));
+    text-shadow: calc(0.5 * var(--ap)) calc(0.5 * var(--ap)) 0 #3366cc;
+    opacity: 0;
+    animation: ending-zzz 3s infinite;
+}
+.ending-zzz:nth-child(2) { animation-delay: 1s; }
+.ending-zzz:nth-child(3) { animation-delay: 2s; }
+
+@keyframes ending-zzz {
+    0%   { opacity: 0; transform: translate(0, 0) scale(0.6); }
+    20%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(calc(8 * var(--ap)), calc(-10 * var(--ap))) scale(1.2); }
+}
+
+.ending-guard {
+    position: absolute;
+    bottom: 0;
+    width: calc(8 * 1.7 * var(--ap));
+    height: calc(13 * 1.7 * var(--ap));
+    background: url("../images/person-2.png") center / 100% 100% no-repeat;
+    image-rendering: pixelated;
+    animation: idle 1.2s steps(2) infinite;
+}
+.ending-guard-1 { left: 52%; }
+.ending-guard-2 { left: 76%; transform: scaleX(-1); animation-delay: 0.4s; }
