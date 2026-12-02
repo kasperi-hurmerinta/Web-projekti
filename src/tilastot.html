@@ -17,7 +17,7 @@
     <script>
         async function loadTilastot() {
             try {
-                const response = await fetch("/api/players");
+                const response = await fetch("http://localhost:5000/api/players");
 
                 if (!response.ok) {
                     throw new Error("Tilastojen lataus epäonnistui");
