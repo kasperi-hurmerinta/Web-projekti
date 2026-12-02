@@ -1,0 +1,36 @@
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.planes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.plane {
+    position: absolute;
+    top: 20%;
+    left: -150px;
+    width: 240px;
+    height: 120px;
+    background-image: url("../images/Vector.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    animation: flyAcross 10s linear infinite;
+}
+
+@keyframes flyAcross {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(calc(100vw + 300px));
+    }
+}

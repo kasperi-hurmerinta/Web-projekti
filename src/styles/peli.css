@@ -1,22 +1,419 @@
-<style>
-    body {
-        margin: 0;
-        background-color: black;
-        color: white;
-        font-family: Arial, sans-serif;
-    }
+:root {
+    --run-time: 4s;
+    --pinhole-delay: 4s;
+    --pinhole-time: 2.7s;
+    --airport-delay: 5.2s;
+    --p: 0.5vh;
+}
 
-    #intro-container {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-        text-align: center;
-    }
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: white;
+    color: black;
+    font-family: Arial, sans-serif;
+}
 
-    #intro-text {
-        font-size: 2rem;
-        max-width: 800px;
-        padding: 20px;
+#intro-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+#intro-text {
+    font-size: 2rem;
+    max-width: 800px;
+    padding: 20px;
+    opacity: 1;
+    transition: opacity 300ms ease;
+}
+
+.game-intro.is-running #intro-text {
+    opacity: 0;
+}
+
+.runner,
+.cloud,
+.plane,
+.vehicle,
+.person,
+.hangar,
+.plane-ground {
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.runner-path {
+    --px: clamp(6px, 1.3vw, 12px);
+    position: fixed;
+    z-index: 2;
+    top: 108vh;
+    left: 50%;
+    width: calc(34 * var(--px));
+    height: calc(46 * var(--px));
+    visibility: hidden;
+    transform: translate(-50%, -100%);
+    transform-origin: 50% 100%;
+}
+
+.runner-path::after {
+    position: absolute;
+    bottom: calc(1 * var(--px));
+    left: 50%;
+    width: calc(14 * var(--px));
+    height: calc(2 * var(--px));
+    background: rgba(0, 0, 0, 0.15);
+    content: "";
+    transform: translateX(-50%);
+}
+
+.runner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    background-image: url("../images/runner-sheet.png");
+    background-size: 800% 100%;
+    animation: run-cycle 560ms steps(8) infinite;
+}
+
+.game-intro.is-running .runner-path {
+    visibility: visible;
+    animation: run-away var(--run-time) linear forwards;
+}
+
+@keyframes run-cycle {
+    from { background-position: 0% 0; }
+    to { background-position: 114.2857% 0; }
+}
+
+@keyframes run-away {
+    0% { top: 108.00vh; transform: translate(-50%, -100%) scale(1.0000); opacity: 1; }
+    5% { top: 106.66vh; transform: translate(-50%, -100%) scale(0.9781); }
+    10% { top: 101.94vh; transform: translate(-50%, -100%) scale(0.9007); }
+    15% { top: 94.65vh; transform: translate(-50%, -100%) scale(0.7811); }
+    20% { top: 86.53vh; transform: translate(-50%, -100%) scale(0.6481); }
+    25% { top: 78.98vh; transform: translate(-50%, -100%) scale(0.5243); }
+    30% { top: 72.63vh; transform: translate(-50%, -100%) scale(0.4202); }
+    35% { top: 67.56vh; transform: translate(-50%, -100%) scale(0.3371); }
+    40% { top: 63.60vh; transform: translate(-50%, -100%) scale(0.2722); }
+    45% { top: 60.54vh; transform: translate(-50%, -100%) scale(0.2219); }
+    50% { top: 58.16vh; transform: translate(-50%, -100%) scale(0.1829); }
+    55% { top: 56.30vh; transform: translate(-50%, -100%) scale(0.1524); }
+    60% { top: 54.83vh; transform: translate(-50%, -100%) scale(0.1283); }
+    65% { top: 53.65vh; transform: translate(-50%, -100%) scale(0.1091); }
+    70% { top: 52.71vh; transform: translate(-50%, -100%) scale(0.0936); }
+    75% { top: 51.94vh; transform: translate(-50%, -100%) scale(0.0810); }
+    80% { top: 51.31vh; transform: translate(-50%, -100%) scale(0.0706); }
+    85% { top: 50.78vh; transform: translate(-50%, -100%) scale(0.0620); opacity: 1; }
+    90% { top: 50.34vh; transform: translate(-50%, -100%) scale(0.0547); opacity: 0.74; }
+    95% { top: 49.97vh; transform: translate(-50%, -100%) scale(0.0487); opacity: 0.26; }
+    100% { top: 49.65vh; transform: translate(-50%, -100%) scale(0.0435); opacity: 0; }
+}
+
+.pinhole-transition {
+    position: fixed;
+    z-index: 5;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.pinhole-transition::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150vmax;
+    height: 150vmax;
+    border-radius: 50%;
+    box-shadow: 0 0 0 150vmax black;
+    content: "";
+    transform: translate(-50%, -50%);
+}
+
+.game-intro.is-running .pinhole-transition::before {
+    animation: pinhole var(--pinhole-time) var(--pinhole-delay) both;
+}
+
+@keyframes pinhole {
+    0% { width: 150vmax; height: 150vmax; animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+    41% { width: 0; height: 0; }
+    59% { width: 0; height: 0; animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1); }
+    100% { width: 150vmax; height: 150vmax; }
+}
+
+.airport {
+    position: fixed;
+    z-index: 3;
+    inset: 0;
+    overflow: hidden;
+    visibility: hidden;
+    background: #88ccff;
+}
+
+.game-intro.is-running .airport {
+    animation: show-airport 1ms var(--airport-delay) forwards;
+}
+
+@keyframes show-airport {
+    to { visibility: visible; }
+}
+
+.ground {
+    position: absolute;
+    top: 60%;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: #55bb55;
+}
+
+.runway {
+    position: absolute;
+    top: calc(18 * var(--p));
+    right: 0;
+    left: 0;
+    height: calc(8 * var(--p));
+    background:
+        repeating-linear-gradient(90deg, white 0 calc(6 * var(--p)), transparent 0 calc(12 * var(--p)))
+        0 50% / 100% calc(2 * var(--p)) no-repeat,
+        #666666;
+}
+
+.terminal {
+    position: absolute;
+    bottom: 40%;
+    left: 8%;
+    width: 45%;
+    height: 14%;
+    background:
+        repeating-linear-gradient(90deg, transparent 0 calc(3 * var(--p)), #3366cc 0 calc(6 * var(--p)))
+        0 calc(4 * var(--p)) / 100% calc(4 * var(--p)) no-repeat,
+        #bbbbbb;
+}
+
+.terminal-door {
+    display: block;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: calc(6 * var(--p));
+    height: calc(8 * var(--p));
+    background: #666666;
+    transform: translateX(-50%);
+}
+
+.tower {
+    position: absolute;
+    bottom: 40%;
+    left: 72%;
+    width: calc(5 * var(--p));
+    height: 30%;
+    background: #cccccc;
+}
+
+.tower::before {
+    position: absolute;
+    top: calc(-6 * var(--p));
+    left: calc(-3 * var(--p));
+    width: calc(11 * var(--p));
+    height: calc(6 * var(--p));
+    background: #3366cc;
+    content: "";
+}
+
+    .cloud {
+    position: absolute;
+    left: 0;
+    width: calc(16 * var(--p));
+    height: calc(6 * var(--p));
+    background-image: url("../images/cloud-pixel.png");
+    animation: move-right 60s linear infinite;
+}
+
+.cloud-1 { top: 10%; animation-delay: -10s; }
+.cloud-2 { top: 18%; animation-delay: -32s; }
+.cloud-3 { top: 6%; animation-delay: -50s; }
+
+.plane {
+    position: absolute;
+    left: 0;
+    background-image: url("../images/plane.png");
+}
+
+.plane-1 {
+    top: 15%;
+    width: calc(24 * var(--p));
+    height: calc(12 * var(--p));
+    animation: move-right 14s linear infinite;
+}
+
+.plane-2 {
+    top: 30%;
+    width: calc(12 * var(--p));
+    height: calc(6 * var(--p));
+    animation: move-left 20s linear -6s infinite;
+}
+
+.vehicle {
+    position: absolute;
+    left: 0;
+}
+
+.truck {
+    top: calc(57% + 10 * var(--p));
+    width: calc(24 * var(--p));
+    height: calc(10 * var(--p));
+    background-image: url("../images/truck.png");
+    animation: move-right 12s linear -3s infinite;
+}
+
+.car {
+    top: calc(60% + 30 * var(--p));
+    width: calc(24 * var(--p));
+    height: calc(12 * var(--p));
+    background-image: url("../images/car.png");
+    animation: move-left 9s linear -4s infinite;
+}
+
+.airport .clickable {
+    position: absolute;
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    color: black;
+    font-family: 'Jersey 15', sans-serif;
+    font-size: 1rem;
+    place-self: auto;
+    box-shadow: none;
+    cursor: pointer;
+    transition: transform 100ms steps(2), filter 100ms steps(2);
+}
+
+.airport .clickable:hover,
+.airport .clickable:focus-visible {
+    outline: calc(1 * var(--p)) solid white;
+    filter: brightness(1.15);
+    box-shadow: none;
+}
+
+.airport .clickable:active {
+    transform: translateY(calc(1 * var(--p)));
+}
+
+/* speech bubble while the button is clicked/focused */
+.airport .clickable::after {
+    position: absolute;
+    bottom: calc(100% + 3 * var(--p));
+    left: 50%;
+    z-index: 10;
+    padding: calc(1 * var(--p)) calc(3 * var(--p));
+    border: calc(1 * var(--p)) solid black;
+    background: white;
+    box-shadow: calc(1 * var(--p)) calc(1 * var(--p)) 0 black;
+    content: attr(data-say);
+    font-size: calc(6 * var(--p));
+    line-height: 1.1;
+    white-space: nowrap;
+    visibility: hidden;
+    transform: translateX(-50%);
+}
+
+.airport .clickable:focus::after {
+    visibility: visible;
+}
+
+.airport .terminal {
+    background:
+        repeating-linear-gradient(90deg, transparent 0 calc(3 * var(--p)), #3366cc 0 calc(6 * var(--p)))
+        0 calc(4 * var(--p)) / 100% calc(4 * var(--p)) no-repeat,
+        #bbbbbb;
+}
+
+.airport .tower {
+    background: #cccccc;
+}
+
+.airport .hangar {
+    bottom: 40%;
+    left: 80%;
+    width: calc(56 * var(--p));
+    height: calc(32 * var(--p));
+    background-color: transparent;
+    background-image: url("../images/hangar.png");
+}
+
+.airport .plane-ground {
+    z-index: 1; 
+    top: calc(60% + 26 * var(--p) - 36 * var(--p));
+    left: 70%;
+    width: calc(96 * var(--p));
+    height: calc(36 * var(--p));
+    background-color: transparent;
+    background-image: url("../images/plane-ground.png");
+}
+
+.airport .person {
+    z-index: 1;
+    width: calc(12 * var(--p));
+    height: calc(19.5 * var(--p));
+    background-color: transparent;
+    animation: idle 1.2s steps(2) infinite;
+}
+
+.airport .person:hover {
+    animation-play-state: paused;
+}
+
+.airport .person-1 {
+    top: calc(60% - 14 * var(--p));
+    left: 20%;
+    background-image: url("../images/person-1.png");
+}
+
+.airport .person-2 {
+    top: calc(60% - 14 * var(--p));
+    left: 40%;
+    background-image: url("../images/person-2.png");
+    animation-delay: -0.4s;
+}
+
+.airport .person-3 {
+    top: calc(60% + 42 * var(--p));
+    left: 62%;
+    background-image: url("../images/person-3.png");
+    animation-delay: -0.8s;
+}
+
+@keyframes idle {
+    from { translate: 0 0; }
+    to { translate: 0 calc(-1 * var(--p)); }
+}
+
+@keyframes move-right {
+    from { transform: translateX(-30vw); }
+    to { transform: translateX(110vw); }
+}
+
+@keyframes move-left {
+    from { transform: translateX(110vw) scaleX(-1); }
+    to { transform: translateX(-30vw) scaleX(-1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 1ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
     }
-</style>
+}

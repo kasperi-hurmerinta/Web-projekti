@@ -8,17 +8,20 @@ function StartIntro() {
     ];
 
     let currentMessage = 0;
+    const intro = document.querySelector(".game-intro");
+    const textElement = document.getElementById("intro-text");
 
     function showIntro() {
-        const textElement = document.getElementById("intro-text");
-
         if (currentMessage < messages.length) {
             textElement.textContent = messages[currentMessage];
             currentMessage++;
 
             setTimeout(showIntro, 3500);
+        } else {
+            // All animations (run, pinhole, airport) are in peli.css and
+            // start from this one class.
+            intro.classList.add("is-running");
         }
-
     }
 
     showIntro();
