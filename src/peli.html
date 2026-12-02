@@ -14,6 +14,41 @@
         <div id="intro-container">
             <div id="intro-text"></div>
         </div>
+
+        <div class="runner-path" aria-hidden="true">
+            <div class="runner"></div>
+        </div>
+
+        <div class="airport">
+            <div class="cloud cloud-1" aria-hidden="true"></div>
+            <div class="cloud cloud-2" aria-hidden="true"></div>
+            <div class="cloud cloud-3" aria-hidden="true"></div>
+
+            <div class="plane plane-1" aria-hidden="true"></div>
+            <div class="plane plane-2" aria-hidden="true"></div>
+
+            <!-- clickable things: data-say = text in the speech bubble -->
+            <button class="clickable terminal" id="terminal" data-say="Terminaali" aria-label="Terminaali">
+                <span class="terminal-door"></span>
+            </button>
+            <button class="clickable tower" id="tower" data-say="Lennonjohtotorni" aria-label="Lennonjohtotorni"></button>
+            <button class="clickable hangar" id="hangar" data-say="Hangaari" aria-label="Hangaari"></button>
+
+            <div class="ground" aria-hidden="true">
+                <div class="runway"></div>
+            </div>
+
+            <button class="clickable plane-ground" id="plane-ground" data-say="Lento 13 - nousee pian!" aria-label="Lentokone kiitotiellä"></button>
+
+            <div class="vehicle truck" aria-hidden="true"></div>
+            <div class="vehicle car" aria-hidden="true"></div>
+
+            <button class="clickable person person-1" id="person-1" data-say="Hei! Missä portti 13 on?" aria-label="Matkustaja"></button>
+            <button class="clickable person person-2" id="person-2" data-say="Turvatarkastus on tuolla." aria-label="Vartija"></button>
+            <button class="clickable person person-3" id="person-3" data-say="Haiset viinalle..." aria-label="Nainen"></button>
+        </div>
+
+        <div class="pinhole-transition" aria-hidden="true"></div>
     </div>
 
     <script src="js/peli.js" defer></script>
