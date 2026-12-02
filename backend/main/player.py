@@ -102,13 +102,13 @@ class Player:
         finally:
             connect.close()
 
-    def updatePlayer(self, screen_name, pisteet, location):
+    def updatePlayer(self, screen_name, pisteet, location, route):
         connect = database_connect()
         try:
             cursor = connect.cursor()
             try:
-                update_sql = "UPDATE game SET screen_name = %s, pisteet = %s, location = %s WHERE id = %s"
-                cursor.execute(update_sql, (screen_name, pisteet, location, self.id))
+                update_sql = "UPDATE game SET screen_name = %s, pisteet = %s, location = %s, route = %s WHERE id = %s"
+                cursor.execute(update_sql, (screen_name, pisteet, location, route, self.id))
                 connect.commit()
             finally:
                 cursor.close()
