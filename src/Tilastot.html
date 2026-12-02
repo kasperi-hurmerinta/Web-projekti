@@ -6,13 +6,17 @@
     <title>Tilastot</title>
 
     <link rel="stylesheet" href="styles/tilastot.css">
+     <link rel="stylesheet" href="styles/global.css" />
 </head>
 <body>
 
     <div class="tilastot">
         <h2>🏆 Top Players</h2>
+
         <div id="tilastot-lista"></div>
     </div>
+        <a href="index.html" class="menu-item">
+            ⬅ Palaa päävalikkoon
 
     <script>
         async function loadTilastot() {
@@ -51,6 +55,7 @@
         }
 
         loadTilastot();
+
         setInterval(loadTilastot, 5000);
     </script>
 
