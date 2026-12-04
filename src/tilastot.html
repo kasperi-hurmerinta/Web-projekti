@@ -1,63 +1,26 @@
 <!DOCTYPE html>
-<html lang="fi">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tilastot</title>
-
-    <link rel="stylesheet" href="styles/tilastot.css">
-     <link rel="stylesheet" href="styles/global.css" />
+    <title>Title</title>
+    <link rel="stylesheet" href="styles/tilastot.css" />
+    <link rel="stylesheet" href="styles/global.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+15&display=swap" rel="stylesheet">
 </head>
 <body>
+<div class="tilastot-lista">
+    <div class="pelaaja-lista">
+        <h1>Tilastot</h1>
+        <p id="tilasto-lista" class="text-container">...<br>
 
-    <div class="tilastot">
-        <h2>🏆 Top Players</h2>
 
-        <div id="tilastot-lista"></div>
     </div>
-        <a href="index.html" class="menu-item">
-            ⬅ Palaa päävalikkoon
+    <a href="index.html" class="menu-item">Takaisin</a>
 
-    <script>
-        async function loadTilastot() {
-            try {
-                const response = await fetch("http://localhost:5000/api/players");
-
-                if (!response.ok) {
-                    throw new Error("Tilastojen lataus epäonnistui");
-                }
-
-                const players = await response.json();
-
-                players.sort((a, b) => b.pisteet - a.pisteet);
-
-                const list = document.getElementById("tilastot-lista");
-                list.innerHTML = "";
-
-                players.forEach((player, index) => {
-                    const playerDiv = document.createElement("div");
-                    playerDiv.className = "player";
-
-                    playerDiv.innerHTML = `
-                        <span class="rank">#${index + 1} ${player.screen_name}</span>
-                        <span class="score">${player.pisteet}</span>
-                    `;
-
-                    list.appendChild(playerDiv);
-                });
-
-            } catch (error) {
-                console.error(error);
-
-                document.getElementById("tilastot-lista").innerHTML =
-                    "<div class='player'>Tilastojen lataaminen epäonnistui.</div>";
-            }
-        }
-
-        loadTilastot();
-
-        setInterval(loadTilastot, 5000);
-    </script>
+    <script src="js/tilastot.js" defer></script>
+</div>
 
 </body>
 </html>
