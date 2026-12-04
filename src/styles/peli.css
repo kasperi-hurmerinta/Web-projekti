@@ -560,9 +560,6 @@ body {
     gap: 12px;
     margin: 0 auto;
 }
-/* =========================================================================
-   AIRPORT SIGN + FLIGHT
-   ========================================================================= */
 
 .airport-sign {
     position: absolute;
@@ -578,7 +575,6 @@ body {
     box-shadow: calc(1 * var(--p)) calc(1 * var(--p)) 0 #223366;
 }
 
-/* flight scene: plane stays in the middle, clouds rush past = flying */
 .flight {
     position: fixed;
     z-index: 4;
@@ -692,7 +688,6 @@ body {
     font-size: max(1.6vw, 16px);
 }
 
-/* story lines appear one after another */
 .ending .text-container span {
     opacity: 0;
     animation: ending-line 0.8s forwards;
