@@ -31,7 +31,7 @@ async function loadScoreboard() {
         console.error(error);
 
         document.getElementById("tilasto-lista").innerHTML =
-            "<div class='player'>Tilastojen lataaminen epäonnistui.</div>";
+            "<div class='player'>Tilastojen lataaminen epäonnistui tai pelaajia ei ole</div>";
     }
 }
 

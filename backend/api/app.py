@@ -1,4 +1,5 @@
 from flightRoutes import flightroutes
+import random
 
 if __package__ in (None, ''):
     import sys
@@ -14,9 +15,8 @@ from backend.database.database_connection import database_connect
 app = Flask(__name__)
 CORS(app)
 
-FIRST_ROUTE = min(flightroutes)
-LAST_ROUTE = max(flightroutes)
-
+FIRST_ROUTE = random.choice(list(flightroutes.keys()))
+LAST_ROUTE = flightroutes[FIRST_ROUTE][-1]
 @app.route('/api/player', methods=['POST'])
 def create_player():
     data = request.get_json(silent=True)
@@ -135,9 +135,6 @@ def fly_to_next_airport(player_id):
 
     if current_index < len(route) - 1:
         next_location = route[current_index + 1]
-    elif route_number < LAST_ROUTE:
-        route_number += 1
-        next_location = flightroutes[route_number][1]
     else:
         return jsonify({'error': 'Route already finished', 'finished': True}), 400
 
