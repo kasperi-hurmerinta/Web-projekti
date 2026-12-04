@@ -32,6 +32,7 @@ document.getElementById("new-game-form").addEventListener("submit", async functi
         }
 
         localStorage.setItem("playerId", data.id);
+        localStorage.setItem("newGame", "false")
         window.location.assign("peli.html?player=" + encodeURIComponent(data.id));
 
     } catch (error) {
