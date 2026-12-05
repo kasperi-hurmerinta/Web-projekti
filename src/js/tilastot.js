@@ -13,7 +13,7 @@ async function loadScoreboard() {
         const list = document.getElementById("tilasto-lista");
         list.innerHTML = "";
 
-        for (let i = 0; i < 10; i++) {
+        for (let i = 0; i < Math.min(10, players.length); i++) {
             const player = players[i];
 
             const playerDiv = document.createElement("div");

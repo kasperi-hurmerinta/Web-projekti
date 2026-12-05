@@ -18,7 +18,7 @@ document.getElementById("new-game-form").addEventListener("submit", async functi
         } else {
             localStorage.setItem("playerId", data.id);
             localStorage.setItem("newGame", "true")
-            window.location.assign("peli.html?player=" + encodeURIComponent(data.id));
+            window.location.assign("peli.html");
         }
 
 

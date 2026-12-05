@@ -1,12 +1,11 @@
-from flightRoutes import flightroutes
-import random
-
 if __package__ in (None, ''):
     import sys
     from pathlib import Path
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from flightRoutes import flightroutes
+import random
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 from backend.main.player import Player
@@ -15,8 +14,6 @@ from backend.database.database_connection import database_connect
 app = Flask(__name__)
 CORS(app)
 
-FIRST_ROUTE = random.choice(list(flightroutes.keys()))
-LAST_ROUTE = flightroutes[FIRST_ROUTE][-1]
 @app.route('/api/player', methods=['POST'])
 def create_player():
     data = request.get_json(silent=True)
@@ -24,12 +21,13 @@ def create_player():
         return jsonify({'error': 'A JSON object is required'}), 400
 
     screen_name = data.get('screen_name')
-
-    route = FIRST_ROUTE
-
     if not screen_name:
         return jsonify({'error': 'Screen name is required'}), 400
-    player = Player(screen_name=screen_name, id=None, pisteet=0, location="EFHK", route=route)
+
+    route = random.choice(list(flightroutes.keys()))
+    start_location = flightroutes[route][0]
+
+    player = Player(screen_name=screen_name, id=None, pisteet=0, location=start_location, route=route)
 
     if player.checkPlayerExists():
         return jsonify({'error': 'Player with this screen name already exists'}), 400
@@ -51,40 +49,6 @@ def get_player(player_id):
         return jsonify({'error': 'Player not found'}), 404
 
     return jsonify(player_data), 200
-
-@app.route('/api/player/<int:player_id>', methods=['PUT'])
-def update_player(player_id):
-    data = request.get_json(silent=True)
-    if not isinstance(data, dict):
-        return jsonify({'error': 'A JSON object is required'}), 400
-
-    screen_name = data.get('screen_name')
-    pisteet = data.get('pisteet')
-    location = data.get('location')
-
-    player = Player(screen_name=screen_name, id=player_id)
-    player_data = player.getPlayerData()
-    if not player_data:
-        return jsonify({'error': 'Player not found'}), 404
-
-    player.updatePlayer(
-        screen_name if screen_name is not None else player_data['screen_name'],
-        pisteet if pisteet is not None else player_data['pisteet'],
-        location if location is not None else player_data['location'],
-        data.get('route', player_data['route']),
-    )
-    player_data = player.getPlayerData()
-
-    return jsonify(player_data), 200
-
-@app.route('/api/player/<int:player_id>', methods=['DELETE'])
-def delete_player(player_id):
-    player = Player(screen_name=None, id=player_id)
-    if not player.deletePlayer():
-        return jsonify({'error': 'Player not found'}), 404
-
-    return jsonify({'message': 'Player deleted successfully'}), 200
-
 
 @app.route('/api/players', methods=['GET'])
 def get_all_players():
@@ -133,25 +97,17 @@ def fly_to_next_airport(player_id):
     location = player_data['location']
     current_index = route.index(location) if location in route else 0
 
-    if current_index < len(route) - 1:
-        next_location = route[current_index + 1]
-    else:
+    if current_index >= len(route) - 1:
         return jsonify({'error': 'Route already finished', 'finished': True}), 400
 
-    next_route = flightroutes[route_number]
+    next_location = route[current_index + 1]
 
-    data = request.get_json(silent=True) or {}
-    pisteet = data.get('pisteet', player_data['pisteet'])
-    player.updatePlayer(player_data['screen_name'], pisteet, next_location, route_number)
+    player.setLocation(next_location)
 
     return jsonify({
-        'player': player.getPlayerData(),
         'from': get_airport_data(location),
         'to': get_airport_data(next_location),
-        'route': route_number,
-        'route_count': LAST_ROUTE,
-        'new_route': route_number != player_data['route'],
-        'is_last': route_number == LAST_ROUTE and next_location == next_route[-1],
+        'is_last': next_location == route[-1],
     }), 200
 
 @app.route('/api/player/<int:player_id>/addPoints', methods=['POST'])
@@ -164,7 +120,7 @@ def add_points(player_id):
     data = request.get_json(silent=True) or {}
     points_to_add = data.get('points', 0)
 
-    if not isinstance(points_to_add, int) or points_to_add < 0:
+    if type(points_to_add) is not int or points_to_add < 0:
         return jsonify({'error': 'Points must be a non-negative integer'}), 400
 
     new_points = player_data['pisteet'] + points_to_add
