@@ -34,6 +34,42 @@ function StartIntro() {
     }
 }
 
+function randomMessages() {
+    const messagesNPC = [
+        "Tervetuloa lentokentälle!",
+        "Onpa tänään hieno lentosää!",
+        "Oletko lähdössä pitkälle matkalle?",
+        "Muista tarkistaa lentolippusi!",
+        "Tiedätkö jo seuraavan määränpääsi?",
+        "Täällä on tänään tavallista enemmän matkustajia.",
+        "Toivottavasti matkasi sujuu hyvin!",
+        "Olen aina halunnut matkustaa maailman ympäri.",
+        "Tiesitkö, että lentokone voi lentää yli 900 km/h?",
+        "Älä unohda matkatavaroitasi!",
+        "Kuulin, että seuraavassa kohteessa on hienot maisemat.",
+        "Onko sinulla jo tarpeeksi pisteitä?",
+        "Minä en koskaan kyllästy lentokoneiden katseluun.",
+        "Muista vastata tietovisaan oikein!",
+        "Tämä on varmasti yksi elämäsi parhaista matkoista.",
+        "Oletko valmis seuraavaan seikkailuun?",
+        "Toivottavasti et pelkää korkeita paikkoja!",
+        "Lentokentällä tapahtuu aina jotain mielenkiintoista.",
+        "Minne matka seuraavaksi?",
+        "Pidä hauskaa matkallasi!"
+    ];
+
+    const person = document.querySelectorAll(".person");
+
+    for (let i = 0; i < person.length; i++) {
+        let randomMessage = Math.floor(Math.random() * messagesNPC.length);
+        person[i].dataset.say = messagesNPC[randomMessage];
+
+    }
+
+}
+
+
+
 const POINTS_PER_RIGHT_ANSWER = 10;
 const QUESTIONS_PER_QUIZ = 3;
 
@@ -297,3 +333,4 @@ window.addEventListener("load", StartIntro);
 window.addEventListener("load", setupAirportButtons);
 window.addEventListener("load", loadPlayer);
 window.addEventListener("load", loadQuestions);
+window.addEventListener("load", randomMessages);
