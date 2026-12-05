@@ -11,29 +11,22 @@ document.getElementById("new-game-form").addEventListener("submit", async functi
             throw new Error("Failed to fetch players");
         }
 
-        let oikea_pelaaja = "";
+        let player = null;
 
         for (let i = 0; i < players.length; i++) {
             if (players[i].screen_name === screen_name) {
-                oikea_pelaaja = players[i];
+                player = players[i];
                 break;
             }
         }
 
-        if (oikea_pelaaja === "") {
+        if (!player) {
             throw new Error("Didn't find player");
         }
 
-        const playerResponse = await fetch(`http://localhost:5000/api/player/${oikea_pelaaja.id}`);
-        const data = await playerResponse.json();
-
-        if (!playerResponse.ok) {
-            throw new Error(data.error || "Failed to load player");
-        }
-
-        localStorage.setItem("playerId", data.id);
+        localStorage.setItem("playerId", player.id);
         localStorage.setItem("newGame", "false")
-        window.location.assign("peli.html?player=" + encodeURIComponent(data.id));
+        window.location.assign("peli.html");
 
     } catch (error) {
         console.error("Failed to load player", error);

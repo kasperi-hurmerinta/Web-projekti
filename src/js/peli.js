@@ -192,8 +192,7 @@ function setupAirportButtons() {
 
 const FLIGHT_TIME = 3000;
 
-const playerId = new URLSearchParams(window.location.search).get("player")
-    || localStorage.getItem("playerId");
+const playerId = localStorage.getItem("playerId");
 if (playerId) localStorage.setItem("playerId", playerId);
 
 function airportLabel(airport) {
