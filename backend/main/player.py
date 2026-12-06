@@ -1,5 +1,6 @@
 from backend.database.database_connection import database_connect
 
+
 class Player:
     current_player = None
 
@@ -16,14 +17,15 @@ class Player:
             cursor = connect.cursor()
             try:
                 insert_sql = "INSERT INTO game (screen_name, pisteet, location, route) VALUES (%s, %s, %s, %s)"
-                cursor.execute(insert_sql, (self.screen_name, self.score, self.location, self.route))
+                cursor.execute(insert_sql, (self.screen_name,
+                               self.score, self.location, self.route))
                 connect.commit()
                 self.id = cursor.lastrowid
             finally:
                 cursor.close()
         finally:
             connect.close()
-    
+
     def addScore(self, score):
         self.score += score
         connect = database_connect()
@@ -51,7 +53,7 @@ class Player:
                 cursor.close()
         finally:
             connect.close()
-        
+
     def setScore(self):
         connect = database_connect()
         try:
@@ -65,7 +67,7 @@ class Player:
         finally:
             connect.close()
         self.score = result[0] if result else 0
-        
+
     def setRoute(self, route):
         connect = database_connect()
         try:
@@ -79,13 +81,13 @@ class Player:
         finally:
             connect.close()
         self.route = route
-    
+
     def getScore(self):
         return self.score
-    
+
     def getLocation(self):
         return self.location
-    
+
     def getRoute(self):
         return self.route
 
@@ -108,7 +110,8 @@ class Player:
             cursor = connect.cursor()
             try:
                 update_sql = "UPDATE game SET screen_name = %s, pisteet = %s, location = %s, route = %s WHERE id = %s"
-                cursor.execute(update_sql, (screen_name, pisteet, location, route, self.id))
+                cursor.execute(
+                    update_sql, (screen_name, pisteet, location, route, self.id))
                 connect.commit()
             finally:
                 cursor.close()

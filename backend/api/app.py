@@ -14,6 +14,7 @@ from backend.database.database_connection import database_connect
 app = Flask(__name__)
 CORS(app)
 
+
 @app.route('/api/player', methods=['POST'])
 def create_player():
     data = request.get_json(silent=True)
@@ -27,7 +28,8 @@ def create_player():
     route = random.choice(list(flightroutes.keys()))
     start_location = flightroutes[route][0]
 
-    player = Player(screen_name=screen_name, id=None, pisteet=0, location=start_location, route=route)
+    player = Player(screen_name=screen_name, id=None, pisteet=0,
+                    location=start_location, route=route)
 
     if player.checkPlayerExists():
         return jsonify({'error': 'Player with this screen name already exists'}), 400
@@ -40,6 +42,7 @@ def create_player():
 
     return jsonify(player_data), 201
 
+
 @app.route('/api/player/<int:player_id>', methods=['GET'])
 def get_player(player_id):
     player = Player(screen_name=None, id=player_id)
@@ -49,6 +52,7 @@ def get_player(player_id):
         return jsonify({'error': 'Player not found'}), 404
 
     return jsonify(player_data), 200
+
 
 @app.route('/api/players', methods=['GET'])
 def get_all_players():
@@ -82,6 +86,7 @@ def get_airport(icao):
 
     return jsonify(airport), 200
 
+
 @app.route('/api/player/<int:player_id>/fly', methods=['POST'])
 def fly_to_next_airport(player_id):
     player = Player(screen_name=None, id=player_id)
@@ -110,6 +115,7 @@ def fly_to_next_airport(player_id):
         'is_last': next_location == route[-1],
     }), 200
 
+
 @app.route('/api/player/<int:player_id>/addPoints', methods=['POST'])
 def add_points(player_id):
     player = Player(screen_name=None, id=player_id)
@@ -124,9 +130,11 @@ def add_points(player_id):
         return jsonify({'error': 'Points must be a non-negative integer'}), 400
 
     new_points = player_data['pisteet'] + points_to_add
-    player.updatePlayer(player_data['screen_name'], new_points, player_data['location'], player_data['route'])
+    player.updatePlayer(player_data['screen_name'], new_points,
+                        player_data['location'], player_data['route'])
 
     return jsonify({'player': player.getPlayerData()}), 200
+
 
 if __name__ == '__main__':
     app.run(debug=True, port=5000)

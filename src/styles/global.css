@@ -1,65 +1,64 @@
 body {
-    font-family: 'Jersey 15', sans-serif;
+  font-family: 'Jersey 15', sans-serif;
 }
 
 .menu-item,
 button {
-    display: block;
-    font-size: 3vw;
-    text-decoration: none;
-    background-color: #AFAFAF;
-    color: #000000;
-    border-radius: 10px;
-    width: clamp(100px, 30vw, 420px);
-    box-sizing: border-box;
-    padding: 8px 24px;
-    text-align: center;
-    place-self: anchor-center;
-    border: 0;
-    font-family: inherit;
+  display: block;
+  font-size: clamp(16px, 3vw, 40px);
+  text-decoration: none;
+  background-color: #AFAFAF;
+  color: #000000;
+  border-radius: 10px;
+  width: clamp(100px, 30vw, 420px);
+  box-sizing: border-box;
+  padding: 8px 24px;
+  text-align: center;
+  border: 0;
+  font-family: inherit;
 }
 
 .menu-item:hover,
 button:hover {
-    background-color: #005BD2;
-    color: #AFAFAF;
-    box-shadow: 0px 0px 10px #000000;
+  background-color: #005BD2;
+  color: #AFAFAF;
+  box-shadow: 0px 0px 10px #000000;
 }
 
 .player-name-input {
-    display: block;
-    width: clamp(100px, 30vw, 420px);
-    box-sizing: border-box;
-    padding: 12px 18px;
-    border: 2px solid #21A5E4;
-    border-radius: 10px;
-    background-color: #F5F5F5;
-    color: #000000;
-    font-family: inherit;
-    font-size: 2vw;
-    text-align: center;
-    transition: border-color 150ms ease, box-shadow 150ms ease;
+  display: block;
+  width: clamp(100px, 30vw, 420px);
+  box-sizing: border-box;
+  padding: 12px 18px;
+  border: 2px solid #21A5E4;
+  border-radius: 10px;
+  background-color: #F5F5F5;
+  color: #000000;
+  font-family: inherit;
+  font-size: clamp(14px, 2vw, 28px);
+  text-align: center;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .player-name-input::placeholder {
-    color: #555555;
-    opacity: 1;
+  color: #555555;
+  opacity: 1;
 }
 
 .player-name-input:focus-visible {
-    outline: none;
-    border-color: #005BD2;
-    box-shadow: 0 0 0 3px rgb(0 91 210 / 25%);
+  outline: none;
+  border-color: #005BD2;
+  box-shadow: 0 0 0 3px rgb(0 91 210 / 25%);
 }
 
 .text-container {
-    font-size: 1.5vw;
-    text-align: center;
-    color: #000000;
-    background-color: #AFAFAF;
-    border-radius: 10px;
-    padding: 10px;
-    box-sizing: border-box;
+  font-size: 1.5vw;
+  text-align: center;
+  color: #000000;
+  background-color: #AFAFAF;
+  border-radius: 10px;
+  padding: 10px;
+  box-sizing: border-box;
 }
 
 /* Footer style from https://codepen.io/SARAN-KUMAR-the-vuer/pen/bGJqwKq */
@@ -122,6 +121,7 @@ button:hover {
   0% {
     background-position-x: 1000px;
   }
+
   100% {
     background-position-x: 0px;
   }
@@ -131,6 +131,7 @@ button:hover {
   0% {
     background-position-x: -1000px;
   }
+
   100% {
     background-position-x: 0px;
   }
