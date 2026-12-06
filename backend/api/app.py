@@ -57,6 +57,10 @@ def get_player(player_id):
 @app.route('/api/players', methods=['GET'])
 def get_all_players():
     players_data = Player.getAllPlayers()
+
+    if not players_data:
+        return jsonify({'error': 'No players found'}), 404
+
     return jsonify(players_data), 200
 
 
